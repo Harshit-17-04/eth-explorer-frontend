@@ -9,7 +9,7 @@ let tokenDistributionChart = null;
 
 const tokenContract = "0x6b175474e89094c44da98b954eedeac495271d0f"; // DAI
 const DUMMY_ADDRESS = "0x1234567890abcdef1234567890abcdef12345678";
-const API_BASE = 'http://localhost:5000';
+const API_BASE = 'https://eth-explorer-backend.onrender.com';
 
 // ── Init ──────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function () {
