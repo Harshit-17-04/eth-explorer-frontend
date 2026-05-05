@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ethereum Explorer</title>
+
+  <!-- CDN Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────── -->
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo">🔗 Ethereum Explorer</div>
+      <button class="theme-toggle" onclick="toggleTheme()">🌙 Toggle Theme</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ── Search Section ──────────────────────── -->
+    <section class="search-section metallic-shine">
+      <h2>🔍 Explore Ethereum Address</h2>
+      <div class="search-controls">
+        <div class="wallet-connect">
+          <button id="connect" class="btn-success">🔗 Connect Wallet</button>
+          <span style="opacity: 0.7; font-size: 0.9rem;">or</span>
+        </div>
+        <input type="text" id="inputAddress" placeholder="Enter Ethereum address (0x...)" />
+        <button id="search" class="btn-secondary">🔍 Search</button>
+      </div>
+
+      <div class="address-tag">
+        <input type="text" id="addressTag" placeholder="Add a tag for this address" />
+        <button onclick="setAddressTag()" class="btn-warning">🏷️ Save Tag</button>
+        <div id="currentTag" style="color: var(--accent); font-weight: 500;"></div>
+      </div>
+    </section>
+
+    <!-- Tagged Addresses (hidden — data saved silently) -->
+    <section class="tagged-addresses" id="taggedAddressesSection" style="display: none;">
+      <div class="tag-list" id="tagList"></div>
+    </section>
+
+    <!-- ── Main Content Grid ────────────────────── -->
+    <div class="main-grid">
+
+      <!-- Wallet Info Card -->
+      <div class="wallet-info metallic-shine" id="walletInfoCard" style="display: none;">
+        <h3>💼 Wallet Information</h3>
+        <div class="address-display">
+          <div id="walletAddress">Address: –</div>
+        </div>
+        <div class="balance-grid">
+          <div class="balance-item">
+            <h4 id="balance">–</h4>
+            <p>ETH Balance</p>
+          </div>
+          <div class="balance-item">
+            <h4 id="tokenBalance">–</h4>
+            <p>DAI Balance</p>
+          </div>
+        </div>
+        <div class="ens-display">
+          <strong>ENS Name:</strong> <span id="ensName">Loading...</span>
+        </div>
+        <div id="tokenBalances" style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;"></div>
+      </div>
+
+      <!-- Gas Info Card -->
+      <div class="gas-card metallic-shine">
+        <h3>⛽ Gas Tracker</h3>
+        <div class="gas-prices">
+          <div class="gas-item">
+            <h4 id="slowGas">–</h4>
+            <p>🐌 Slow</p>
+          </div>
+          <div class="gas-item">
+            <h4 id="standardGas">–</h4>
+            <p>🚀 Standard</p>
+          </div>
+          <div class="gas-item">
+            <h4 id="fastGas">–</h4>
+            <p>⚡ Fast</p>
+          </div>
+        </div>
+        <div class="gas-chart-container">
+          <canvas id="gasChart"></canvas>
+        </div>
+        <div id="gasPrice" style="text-align: center; margin-top: 1rem;">
+          <div class="loading"></div> Loading gas prices...
+        </div>
+      </div>
+
+    </div><!-- /.main-grid -->
+
+    <!-- ── Charts Section ───────────────────────── -->
+    <div class="charts-section">
+      <div class="chart-card metallic-shine">
+        <h3>📈 ETH Price Trend (14 Days)</h3>
+        <div class="chart-container">
+          <canvas id="ethChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card metallic-shine">
+        <h3>📊 Token Distribution</h3>
+        <div class="chart-container">
+          <canvas id="tokenChart"></canvas>
+        </div>
+      </div>
+    </div><!-- /.charts-section -->
+
+    <!-- ── Transactions Section ──────────────────── -->
+    <section class="transactions-section metallic-shine" id="transactionsSection" style="display: none;">
+      <div class="transactions-header">
+        <h3>📊 Recent Transactions</h3>
+        <div style="display: flex; gap: 1rem;">
+          <button onclick="exportCSV()" class="btn-secondary">📥 Export CSV</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table id="txTable">
+          <thead>
+            <tr>
+              <th>Hash</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Block</th>
+              <th>Timestamp</th>
+              <th>Value (ETH)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 2rem;">
+                <div class="loading"></div>
+                <p style="margin-top: 1rem;">Loading transactions...</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div><!-- /.container -->
+
+  <!-- App Logic -->
+  <script src="app.js"></script>
+
+</body>
+</html>
